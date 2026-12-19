@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stellar Invoice Link — get paid in XLM/USDC with a shareable link</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, select { width: 100%; padding: 0.5rem; margin-top: 0.25rem; box-sizing: border-box; }
+    button, a.btn { display: inline-block; margin-top: 1.25rem; padding: 0.6rem 1.2rem; background: #0b5fff; color: #fff; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+    pre { background: #f4f4f5; padding: 1rem; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+    .note { color: #555; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Stellar Invoice Link</h1>
+  <p>Create a payment link for freelance work. Your client opens it, pays from any Stellar wallet, and this page verifies the payment on-chain by invoice memo. No server, no account, no custody: the invoice lives in the link itself.</p>
+
+  <section id="create-view">
+    <h2>Create an invoice</h2>
+    <label>Invoice ID (becomes the payment memo, max 28 chars)
+      <input id="f-id" />
+    </label>
+    <label>Your Stellar account (G...)
+      <input id="f-destination" placeholder="G..." />
+    </label>
+    <label>Amount
+      <input id="f-amount" inputmode="decimal" placeholder="25.5" />
+    </label>
+    <label>Asset
+      <select id="f-asset">
+        <option value="XLM">XLM (native)</option>
+        <option value="USDC">USDC (issued asset)</option>
+      </select>
+    </label>
+    <label>Asset issuer (only for issued assets)
+      <input id="f-issuer" placeholder="G..." />
+    </label>
+    <label>Description
+      <input id="f-description" placeholder="Landing page design" />
+    </label>
+    <label>Due date (optional)
+      <input id="f-due" type="date" />
+    </label>
+    <button id="create-btn">Create shareable link</button>
+    <div id="create-output"></div>
+  </section>
+
+  <section id="pay-view" hidden>
+    <h2>Pay this invoice</h2>
+    <pre id="pay-summary"></pre>
+    <a id="wallet-link" class="btn" href="#">Open in Stellar wallet</a>
+    <p class="note">Wallet link (SEP-0007):</p>
+    <pre id="sep7-text"></pre>
+    <button id="check-btn">Check payment status</button>
+    <p id="pay-status" class="note">Verification runs against Stellar testnet Horizon by default. The payment must carry the invoice ID as its text memo.</p>
+  </section>
+
+  <script type="module" src="../dist/app.js"></script>
+</body>
+</html>
